@@ -2,6 +2,7 @@ import { About } from "@/components/About";
 import { ContactForm } from "@/components/ContactForm";
 import { Films } from "@/components/Films";
 import { Footer } from "@/components/Footer";
+import { Formats } from "@/components/Formats";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -13,6 +14,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <Formats />
         <About />
         <Films />
         <ContactForm />

@@ -49,6 +49,20 @@ export const FILMS: Film[] = [
 // Pasta com mais trabalhos. Precisa estar com "Qualquer pessoa com o link pode ver" no Google Drive.
 export const MORE_WORK_URL = "https://drive.google.com/drive/folders/1tTDsB03iiIi9-h1TQY1_YFlTZAGD9wVN?usp=share_link";
 
+// Formatos que a Pandex entrega. Aparecem na faixa que corre abaixo do vídeo da home.
+export const FORMATS = [
+  "Cobertura em tempo real",
+  "Aftermovie",
+  "Recap de evento",
+  "Reels",
+  "Filme institucional",
+  "Filme de marca",
+  "Depoimento de cliente",
+  "Fotografia",
+  "Imagens com drone",
+  "Conteúdo para redes sociais",
+];
+
 export const SERVICES = [
   "Filmes de evento",
   "Vídeos institucionais",
