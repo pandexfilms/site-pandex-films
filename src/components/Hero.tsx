@@ -18,12 +18,13 @@ export function Hero() {
           <SecondaryLink href="#filmes">Ver filmes</SecondaryLink>
         </div>
       </div>
+      {/* "pandex" com 13vw e "films" com 43% disso: juntos ocupam ~93% da largura da tela. */}
       <p
-        className="relative mt-16 flex items-start justify-center font-display leading-[0.78] text-ink select-none"
+        className="relative mt-16 flex items-baseline justify-center gap-[1.2vw] font-display leading-[0.85] text-ink select-none"
         aria-hidden
       >
-        <span className="text-[25.5vw] tracking-[-0.02em]">pandex</span>
-        <span className="ml-[1vw] mt-[1.6vw] text-[5vw] text-ink-muted">films</span>
+        <span className="text-[13vw]">pandex</span>
+        <span className="text-[5.6vw]">films</span>
       </p>
     </section>
   );
