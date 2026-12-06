@@ -4,12 +4,12 @@ import { FORMATS } from "@/lib/site";
 // A lista vai duplicada para o loop não ter emenda; a cópia fica escondida de leitor de tela.
 // Com movimento reduzido, a faixa para e a lista quebra em linhas.
 
-// Separador: um gomo de bambu (traço vertical com um nó no meio).
+// Separador: dois gomos de bambu empilhados.
 function BambooNode() {
   return (
-    <svg viewBox="0 0 10 28" className="h-[0.9em] w-auto" fill="currentColor">
-      <rect x="4" y="0" width="2" height="28" />
-      <rect x="0" y="13" width="10" height="2" />
+    <svg viewBox="0 0 6 30" className="h-[0.85em] w-auto" fill="currentColor">
+      <rect x="0" y="0" width="6" height="13" rx="2" />
+      <rect x="0" y="17" width="6" height="13" rx="2" />
     </svg>
   );
 }

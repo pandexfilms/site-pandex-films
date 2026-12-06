@@ -31,13 +31,16 @@ export function Bamboo() {
     >
       {/* trilho apagado */}
       <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-line" />
-      {/* caule que cresce, com um nó a cada 56px */}
+      {/* caule que cresce em gomos de 56px: cada nó é um respiro curto com um anel um pouco mais largo */}
       <div
         className="absolute left-0 top-0 w-full origin-top"
         style={{
           height: "calc(var(--p) * 100%)",
           backgroundImage:
-            "linear-gradient(to right, transparent 5px, var(--color-ink) 5px, var(--color-ink) 7px, transparent 7px), repeating-linear-gradient(to bottom, transparent 0 54px, var(--color-ink) 54px 56px)",
+            "repeating-linear-gradient(to bottom, transparent 0 51px, var(--color-ink) 51px 53px, transparent 53px 56px), repeating-linear-gradient(to bottom, var(--color-ink) 0 49px, transparent 49px 56px)",
+          backgroundSize: "6px 100%, 2px 100%",
+          backgroundPosition: "3px 0, 5px 0",
+          backgroundRepeat: "no-repeat",
         }}
       />
     </div>
