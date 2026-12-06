@@ -1,25 +1,30 @@
 import { HERO_VIDEO_VIMEO_ID, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/site";
 import { Eyebrow, PrimaryLink, SecondaryLink, VimeoBackground } from "./ui";
 
+// Topo com o logo gigante por cima do vídeo: "pandex" ocupa a largura da tela.
 export function Hero() {
   return (
-    <section id="inicio" className="relative flex min-h-[92svh] items-end px-5 pb-20 pt-32 md:items-center md:pb-0">
+    <section id="inicio" className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pb-6 pt-28 md:pb-8">
       <VimeoBackground vimeoId={HERO_VIDEO_VIMEO_ID} />
       <div className="relative mx-auto w-full max-w-6xl">
         <Eyebrow>Produtora audiovisual · Recife</Eyebrow>
-        <h1 className="mt-6 max-w-4xl text-5xl font-bold leading-[1.02] tracking-tight md:text-7xl lg:text-8xl">
+        <h1 className="mt-5 max-w-2xl text-3xl font-bold leading-[1.08] tracking-tight md:text-5xl">
           <span className="text-ink-muted">A emoção não acaba.</span> Ela vira filme.
         </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted md:text-xl">
-          Filmes para marcas e eventos que não podem ser esquecidos em três dias.
-        </p>
-        <div className="mt-10 flex flex-wrap gap-3">
+        <div className="mt-8 flex flex-wrap gap-3">
           <PrimaryLink href={whatsappLink(WHATSAPP_MESSAGES.home)} external>
-            Pedir uma proposta
+            Chama a Pandex
           </PrimaryLink>
           <SecondaryLink href="#filmes">Ver filmes</SecondaryLink>
         </div>
       </div>
+      <p
+        className="relative mt-16 flex items-start justify-center font-display leading-[0.78] text-ink select-none"
+        aria-hidden
+      >
+        <span className="text-[25.5vw] tracking-[-0.02em]">pandex</span>
+        <span className="ml-[1vw] mt-[1.6vw] text-[5vw] text-ink-muted">films</span>
+      </p>
     </section>
   );
 }

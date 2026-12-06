@@ -1,4 +1,5 @@
 import { About } from "@/components/About";
+import { Bamboo } from "@/components/Bamboo";
 import { ContactForm } from "@/components/ContactForm";
 import { Films } from "@/components/Films";
 import { Footer } from "@/components/Footer";
@@ -12,6 +13,7 @@ export default function Home() {
   return (
     <>
       <Header />
+      <Bamboo />
       <main>
         <Hero />
         <Formats />
