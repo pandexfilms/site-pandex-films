@@ -59,7 +59,7 @@ export function Acronym() {
               aria-controls="pandex-painel"
               aria-label={x.word}
               onClick={() => setActive(i)}
-              className={`font-display text-[17vw] font-medium leading-[0.8] transition-colors duration-500 md:text-[11.5rem] ${
+              className={`font-display text-[14vw] font-medium leading-[0.8] transition-colors duration-500 md:text-[11.5rem] ${
                 i === active ? "text-ink" : "text-ink/15 hover:text-ink/40"
               }`}
             >
@@ -93,10 +93,10 @@ export function Acronym() {
           aria-labelledby={`pandex-tab-${active}`}
           className="mt-10 grid min-h-[9rem] gap-3 md:grid-cols-12 md:gap-10"
         >
-          <p key={`w-${active}`} className="pandex-in font-display text-4xl font-medium leading-none md:col-span-5 md:text-6xl">
+          <p key={`w-${active}`} className="pandex-in font-display text-4xl font-medium leading-none md:col-span-7 md:text-6xl">
             {current.word}
           </p>
-          <p key={`t-${active}`} className="pandex-in text-lg leading-relaxed text-ink-muted md:col-span-6 md:col-start-7 md:text-xl">
+          <p key={`t-${active}`} className="pandex-in text-lg leading-relaxed text-ink-muted md:col-span-5 md:col-start-8 md:text-xl">
             {current.text}
           </p>
         </div>
