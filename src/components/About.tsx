@@ -6,8 +6,8 @@ export function About() {
   return (
     <Section id="sobre" className="bg-ground">
       <Eyebrow>Sobre a Pandex</Eyebrow>
-      {/* entrelinha folgada: a cedilha de "percepção" não pode encostar na linha de baixo */}
-      <h2 className="mt-6 font-display text-[15vw] font-medium lowercase leading-[1.22] md:text-[8.5rem]">
+      {/* tamanho acompanha a largura da tela para "percepção" caber inteira; entrelinha folgada para a cedilha não encostar */}
+      <h2 className="mt-6 font-display text-[min(10.2vw,8.4rem)] font-medium lowercase leading-[1.22]">
         <span className="block">percepção</span>
         <span className="block text-ink-muted">gera valor.</span>
       </h2>
