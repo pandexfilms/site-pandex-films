@@ -130,7 +130,7 @@ export default function EventosPage() {
             {STEPS.map((s, i) => (
               <li key={s.title} className="border-t border-line-strong pt-6">
                 <span className="text-sm font-medium tabular-nums text-ink-muted">Passo {i + 1}</span>
-                <h3 className="mt-3 font-display font-medium lowercase text-2xl leading-none">{s.title}</h3>
+                <h3 className="mt-3 font-display font-medium lowercase text-2xl leading-[1.1]">{s.title}</h3>
                 <p className="mt-2 leading-relaxed text-ink-muted">{s.text}</p>
               </li>
             ))}
