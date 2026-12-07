@@ -8,12 +8,12 @@ import { Eyebrow } from "./ui";
 // Passa sozinho a cada poucos segundos. Passar o mouse sobre uma letra mostra ela (no celular, tocar).
 // Com movimento reduzido, não passa sozinho.
 const LETTERS = [
-  { l: "p", word: "presença", text: "A câmera entra sem atrapalhar. A marca aparece sem forçar." },
-  { l: "a", word: "autenticidade", text: "Gente de verdade, momento de verdade. Nada de cena montada." },
-  { l: "n", word: "narrativa", text: "Todo filme tem começo, meio e fim, até o de 30 segundos." },
-  { l: "d", word: "dinamismo", text: "Edição com ritmo, feita para prender quem está rolando o feed." },
-  { l: "e", word: "experiência", text: "Quem assiste sente que estava lá." },
-  { l: "x", word: "fator x", text: "Entrega em tempo real: o conteúdo chega enquanto o evento ainda acontece." },
+  { l: "p", word: "presença", text: "Câmera discreta no meio do evento. As pessoas esquecem que estão sendo filmadas, e é aí que o filme acontece." },
+  { l: "a", word: "autenticidade", text: "Nada de cena montada nem banco de imagem. O que aparece no filme aconteceu de verdade." },
+  { l: "n", word: "narrativa", text: "Todo filme tem começo, meio e fim, até o reels de 30 segundos. Vídeo solto ninguém lembra." },
+  { l: "d", word: "dinamismo", text: "Edição com ritmo, pensada para prender quem está rolando o feed já nos primeiros segundos." },
+  { l: "e", word: "experiência", text: "Quem não foi sente que estava lá. Quem foi quer voltar na próxima edição." },
+  { l: "x", word: "fator x", text: "Conteúdo editado e entregue durante o evento, enquanto o assunto ainda está quente." },
 ];
 const STEP_MS = 3500;
 

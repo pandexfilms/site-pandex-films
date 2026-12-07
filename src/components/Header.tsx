@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { WHATSAPP_MESSAGES, whatsappLink } from "@/lib/site";
 
 const NAV = [
   { href: "/#sobre", label: "Sobre" },
@@ -14,6 +16,9 @@ const NAV = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
+  const pathname = usePathname();
+  // botão de contato sempre à mão; na /eventos ele já abre com a mensagem de eventos
+  const cta = whatsappLink(pathname?.startsWith("/eventos") ? WHATSAPP_MESSAGES.eventos : WHATSAPP_MESSAGES.home);
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 24);
@@ -38,7 +43,7 @@ export function Header() {
           <Image src="/logo-mark.png" alt="" width={38} height={38} priority />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Principal">
+        <nav className="ml-auto hidden items-center gap-8 md:flex" aria-label="Principal">
           {NAV.map((item) => (
             <Link key={item.href} href={item.href} className="text-sm text-ink-muted transition-colors hover:text-ink">
               {item.label}
@@ -46,6 +51,15 @@ export function Header() {
           ))}
         </nav>
 
+        <div className="flex items-center gap-3 md:gap-0">
+        <a
+          href={cta}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-sm bg-ink px-3.5 py-2 text-xs font-semibold text-ink-inverse transition-colors hover:bg-ink-muted md:ml-8 md:px-4 md:text-sm"
+        >
+          Chama a Pandex
+        </a>
         <button
           type="button"
           className="-mr-2 p-2 md:hidden"
@@ -58,6 +72,7 @@ export function Header() {
           <span className={`mt-2 block h-px w-6 bg-ink transition-opacity ${open ? "opacity-0" : ""}`} />
           <span className="mt-2 block h-px w-6 bg-ink" />
         </button>
+        </div>
       </div>
 
       {open && (

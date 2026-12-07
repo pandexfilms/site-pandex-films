@@ -50,7 +50,7 @@ export default function EventosPage() {
           <VimeoBackground vimeoId={EVENTOS_HERO_VIDEO_VIMEO_ID} />
           <div className="relative mx-auto w-full max-w-6xl">
             <Eyebrow>Filmes de evento · Recife e João Pessoa</Eyebrow>
-            <h1 className="mt-6 max-w-4xl text-5xl font-bold leading-[1.02] tracking-tight md:text-7xl">
+            <h1 className="mt-6 max-w-5xl font-display font-medium lowercase text-[min(9.5vw,4.75rem)] leading-[1.04]">
               Seu evento não pode acabar quando as luzes apagam.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted md:text-xl">
@@ -65,11 +65,11 @@ export default function EventosPage() {
           </div>
         </section>
 
-        <Section className="bg-ground">
+        <Section className="theme-light bg-ground text-ink">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
             <div>
               <Eyebrow>O problema</Eyebrow>
-              <h2 className="mt-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+              <h2 className="mt-6 font-display font-medium lowercase text-[min(10vw,4rem)] leading-[1.05]">
                 Três dias depois, ninguém lembra.
               </h2>
             </div>
@@ -90,10 +90,10 @@ export default function EventosPage() {
           </div>
         </Section>
 
-        <section className="theme-light bg-ground px-5 py-24 text-ink md:py-32">
+        <section className="bg-ground px-5 py-28 md:py-40">
           <div className="mx-auto max-w-6xl">
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-ink-subtle">O diferencial</p>
-            <h2 className="mt-6 max-w-4xl text-5xl font-bold leading-[1.02] tracking-tight md:text-7xl">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">O diferencial</p>
+            <h2 className="mt-6 max-w-4xl font-display font-medium lowercase text-[min(11vw,6rem)] leading-[1.0]">
               Conteúdo em tempo real.
             </h2>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink-muted md:text-xl">
@@ -103,9 +103,9 @@ export default function EventosPage() {
           </div>
         </section>
 
-        <Section className="border-t border-line bg-ground">
+        <Section className="theme-light bg-ground text-ink">
           <Eyebrow>O que entregamos</Eyebrow>
-          <h2 className="mt-6 max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+          <h2 className="mt-6 max-w-4xl font-display font-medium lowercase text-[min(10vw,4rem)] leading-[1.05]">
             Um dia de evento, semanas de conteúdo.
           </h2>
           <div className="mt-14 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2">
@@ -118,34 +118,34 @@ export default function EventosPage() {
           </div>
         </Section>
 
-        <Section id="case" className="border-t border-line bg-ground">
+        <Section id="case" className="bg-ground">
           <Eyebrow>Case</Eyebrow>
-          <h2 className="mb-12 mt-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl">{evm.client}</h2>
+          <h2 className="mb-12 mt-6 font-display font-medium lowercase text-[min(10vw,4rem)] leading-[1.05]">{evm.client}</h2>
           <FilmCard film={evm} large />
         </Section>
 
-        <Section className="border-t border-line bg-ground">
+        <Section className="theme-light bg-ground text-ink">
           <Eyebrow>Como funciona</Eyebrow>
           <ol className="mt-12 grid gap-10 md:grid-cols-4 md:gap-8">
             {STEPS.map((s, i) => (
               <li key={s.title} className="border-t border-line-strong pt-6">
                 <span className="text-sm font-medium tabular-nums text-ink-muted">Passo {i + 1}</span>
-                <h3 className="mt-3 text-xl font-semibold">{s.title}</h3>
+                <h3 className="mt-3 font-display font-medium lowercase text-2xl leading-none">{s.title}</h3>
                 <p className="mt-2 leading-relaxed text-ink-muted">{s.text}</p>
               </li>
             ))}
           </ol>
         </Section>
 
-        <Section className="border-t border-line bg-surface">
+        <Section className="bg-ground">
           <div className="max-w-3xl">
-            <h2 className="text-4xl font-bold leading-tight tracking-tight md:text-6xl">Qual é o seu próximo evento?</h2>
+            <h2 className="font-display font-medium lowercase text-[min(10vw,4.5rem)] leading-[1.0]">Qual é o seu próximo evento?</h2>
             <p className="mt-6 text-lg leading-relaxed text-ink-muted">
               Conta a data e o formato. A gente responde com uma proposta.
             </p>
             <div className="mt-10">
               <PrimaryLink href={cta} external>
-                Falar no WhatsApp
+                Chama a Pandex
               </PrimaryLink>
             </div>
           </div>
