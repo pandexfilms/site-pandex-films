@@ -36,7 +36,7 @@ export function ContactForm() {
   }
 
   return (
-    <Section id="contato" className="border-t border-line bg-ground">
+    <Section id="contato" className="theme-light bg-ground text-ink">
       <div className="grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <div>
           <Eyebrow>Contato</Eyebrow>

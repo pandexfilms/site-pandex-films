@@ -31,13 +31,12 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <Link
           href="/"
-          className="flex items-center gap-3 whitespace-nowrap text-sm font-bold tracking-[0.35em]"
+          className="flex items-baseline gap-2 whitespace-nowrap font-display"
           onClick={() => setOpen(false)}
         >
-          <Image src="/logo-mark.png" alt="" width={30} height={30} priority />
-          <span>
-            PANDEX FILMS
-          </span>
+          <Image src="/logo-mark.png" alt="" width={30} height={30} priority className="self-center" />
+          <span className="text-2xl leading-none">pandex</span>
+          <span className="text-sm leading-none text-ink-muted">films</span>
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Principal">

@@ -1,20 +1,5 @@
 import { Eyebrow, Section } from "./ui";
 
-const PILLARS = [
-  {
-    title: "Filmes reais",
-    text: "Nada de banco de imagem nem cena montada. Filmamos o que acontece de verdade, com o olhar de quem dirige.",
-  },
-  {
-    title: "Feito pra circular",
-    text: "Cada filmagem rende o filme principal e os cortes curtos para Instagram, LinkedIn e anúncio. Um dia de captação vira semanas de conteúdo.",
-  },
-  {
-    title: "Conteúdo em tempo real",
-    text: "Nos eventos, a gente edita e entrega durante o dia. O material chega enquanto o assunto ainda está quente.",
-  },
-];
-
 export function About() {
   return (
     <Section id="sobre" className="bg-ground">
@@ -36,14 +21,6 @@ export function About() {
         </div>
       </div>
 
-      <div className="mt-20 grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-3">
-        {PILLARS.map((p) => (
-          <div key={p.title} className="bg-surface p-8">
-            <h3 className="text-xl font-semibold">{p.title}</h3>
-            <p className="mt-3 leading-relaxed text-ink-muted">{p.text}</p>
-          </div>
-        ))}
-      </div>
     </Section>
   );
 }

@@ -5,12 +5,9 @@ import { Eyebrow, Section, SecondaryLink } from "./ui";
 export function Films() {
   const [first, ...rest] = FILMS;
   return (
-    <Section id="filmes" className="border-t border-line bg-ground">
-      <Eyebrow>Filmes</Eyebrow>
-      <h2 className="mt-6 max-w-2xl text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-        Filmes reais para marcas reais.
-      </h2>
-      <div className="mt-14 grid gap-16">
+    <Section id="filmes" className="bg-ground">
+      <Eyebrow>Filmes · passe o mouse para dar cor</Eyebrow>
+      <div className="mt-10 grid gap-16">
         <FilmCard film={first} large />
         <div className="grid gap-12 md:grid-cols-2">
           {rest.map((film) => (

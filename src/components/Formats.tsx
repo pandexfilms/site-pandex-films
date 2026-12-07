@@ -35,7 +35,7 @@ function List({ hidden = false }: { hidden?: boolean }) {
 
 export function Formats() {
   return (
-    <section aria-label="O que a gente entrega" className="overflow-hidden border-y border-line bg-ground py-6 md:py-8">
+    <section aria-label="O que a gente entrega" className="theme-light overflow-hidden bg-ground py-6 text-ink md:py-8">
       <div className="flex w-max animate-marquee whitespace-nowrap text-xl font-semibold tracking-tight md:text-3xl motion-reduce:w-full motion-reduce:animate-none motion-reduce:whitespace-normal motion-reduce:px-5">
         <List />
         <List hidden />
