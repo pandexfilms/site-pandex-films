@@ -61,7 +61,7 @@ export function Acronym() {
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               onClick={() => setActive(i)}
-              className={`font-display text-[14vw] font-medium leading-[0.8] transition-colors duration-500 md:text-[11.5rem] ${
+              className={`font-display text-[min(14vw,11.5rem)] font-medium leading-[0.8] transition-colors duration-500 ${
                 i === active ? "text-ink" : "text-ink/15 hover:text-ink/40"
               }`}
             >
