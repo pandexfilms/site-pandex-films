@@ -25,12 +25,12 @@ export function Acronym() {
               key={x.l}
               className="reveal grid grid-cols-[4.5rem_1fr] items-center gap-6 border-t border-line py-6 md:grid-cols-[11rem_1fr] md:gap-12 md:py-8"
             >
-              <span className="font-display text-7xl leading-none md:text-[10rem]" aria-hidden>
+              <span className="font-display text-7xl font-medium leading-none md:text-[10rem]" aria-hidden>
                 {x.l.toLowerCase()}
               </span>
               <div>
-                <p className="text-2xl font-bold tracking-tight md:text-4xl">{x.word}</p>
-                <p className="mt-2 max-w-xl text-ink-muted md:text-lg">{x.text}</p>
+                <h3 className="font-display text-3xl font-medium lowercase leading-none md:text-5xl">{x.word}</h3>
+                <p className="mt-3 max-w-xl text-ink-muted md:text-lg">{x.text}</p>
               </div>
             </li>
           ))}

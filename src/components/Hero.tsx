@@ -44,7 +44,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="inicio" ref={ref} className="relative h-[260vh] bg-brand-black motion-reduce:h-[100svh]">
+    <section id="inicio" ref={ref} className="relative h-[200vh] bg-brand-black motion-reduce:h-[100svh]">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <iframe
           src={`https://player.vimeo.com/video/${HERO_VIDEO_VIMEO_ID}?background=1&autoplay=1&loop=1&muted=1&quality=1080p`}
@@ -90,15 +90,18 @@ export function Hero() {
 
         <div
           ref={content}
-          className="absolute inset-0 flex flex-col justify-between px-5 pb-6 pt-28 md:pb-8"
+          className="absolute inset-0 flex flex-col justify-end px-5 pb-6 md:pb-8"
           style={{ opacity: "var(--show, 0)", pointerEvents: "none" }}
         >
-          <div className="mx-auto w-full max-w-6xl">
-            <Eyebrow>Produtora audiovisual · Recife</Eyebrow>
-            <h1 className="mt-5 max-w-2xl text-3xl font-bold leading-[1.08] tracking-tight md:text-5xl">
-              <span className="text-ink-muted">A emoção não acaba.</span> Ela vira filme.
-            </h1>
-            <div className="mt-8 flex flex-wrap gap-3">
+          {/* texto e botões ficam embaixo, logo acima do nome: o meio da tela é do vídeo */}
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <Eyebrow>Produtora audiovisual · Recife</Eyebrow>
+              <h1 className="mt-4 max-w-xl font-display text-3xl font-medium lowercase leading-[1.02] md:text-5xl">
+                <span className="text-ink-muted">a emoção não acaba.</span> ela vira filme.
+              </h1>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
               <PrimaryLink href={whatsappLink(WHATSAPP_MESSAGES.home)} external>
                 Chama a Pandex
               </PrimaryLink>
@@ -107,7 +110,7 @@ export function Hero() {
           </div>
           {/* "pandex" com 13vw e "films" com 43% disso: juntos ocupam ~93% da largura */}
           <p
-            className="flex items-baseline justify-center gap-[1.2vw] font-display leading-[0.85] text-ink select-none"
+            className="mt-8 flex items-baseline justify-center gap-[1.2vw] border-t border-line pt-6 font-display leading-[0.85] text-ink select-none md:mt-10"
             aria-hidden
           >
             <span className="text-[13vw]">pandex</span>

@@ -8,8 +8,8 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
         <div>
           <Image src="/logo-mark.png" alt="" width={48} height={48} />
-          <p className="mt-4 font-bold tracking-[0.35em]">
-            PANDEX FILMS
+          <p className="mt-4 font-display text-2xl font-medium">
+            pandex <span className="text-base text-ink-muted">films</span>
           </p>
           <p className="mt-4 max-w-xs leading-relaxed text-ink-muted">A emoção não acaba. Ela vira filme.</p>
         </div>

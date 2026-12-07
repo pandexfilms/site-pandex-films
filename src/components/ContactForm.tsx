@@ -40,7 +40,7 @@ export function ContactForm() {
       <div className="grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <div>
           <Eyebrow>Contato</Eyebrow>
-          <h2 className="mt-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl">Qual é o seu próximo filme?</h2>
+          <h2 className="mt-6 font-display text-5xl font-medium lowercase leading-[0.95] md:text-7xl">qual é o seu próximo filme?</h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-muted">
             Conta o que você precisa. A gente responde com uma proposta.
           </p>

@@ -2,22 +2,47 @@
 
 import { useEffect, useRef } from "react";
 
-// Cortina de bambu antes dos filmes: hastes claras que se abrem para os lados ao rolar,
+// Cortina de bambu antes dos filmes: hastes que se abrem para os lados ao rolar,
 // revelando o título da seção. Com movimento reduzido, a cortina não aparece.
-const STALKS = 12;
+const STALKS = 16;
 
+// Gerador simples e fixo, para as hastes saírem iguais no servidor e no navegador.
+function rand(seed: number) {
+  const x = Math.sin(seed * 9301 + 49297) * 233280;
+  return x - Math.floor(x);
+}
+
+// Uma haste: tom cilíndrico (bordas escuras, brilho perto do lado esquerdo) e nós salientes.
 function Stalk({ i }: { i: number }) {
-  // nós em alturas diferentes para cada haste, para não parecer grade
-  const offset = (i * 37) % 120;
+  const width = 0.8 + rand(i) * 0.6; // larguras diferentes
+  const tone = 225 + Math.round(rand(i + 7) * 25); // haste um pouco mais clara ou mais escura
+  const c = (d: number) => `rgb(${tone - d},${tone - d},${tone - d})`;
+  const nodes: number[] = [];
+  let y = -rand(i + 3) * 18;
+  while (y < 110) {
+    nodes.push(y);
+    y += 16 + rand(i * 13 + nodes.length) * 12; // de 16% a 28% da altura entre nós
+  }
   return (
     <div
-      className="h-full flex-1"
+      className="relative h-full rounded-[3px]"
       style={{
-        backgroundColor: i % 2 ? "#ececec" : "#f5f5f5",
-        backgroundImage: `repeating-linear-gradient(to bottom, transparent 0 ${offset + 130}px, #0a0a0a ${offset + 130}px ${offset + 133}px, #d6d6d6 ${offset + 133}px ${offset + 137}px, transparent ${offset + 137}px ${offset + 260}px), linear-gradient(to right, rgba(0,0,0,.10), transparent 25%, transparent 75%, rgba(0,0,0,.14))`,
-        boxShadow: "inset -1px 0 0 #0a0a0a",
+        flexGrow: width,
+        background: `linear-gradient(90deg, ${c(110)} 0%, ${c(30)} 18%, ${c(-20)} 34%, ${c(0)} 52%, ${c(45)} 80%, ${c(120)} 100%)`,
       }}
-    />
+    >
+      {nodes.map((top, k) => (
+        <span
+          key={k}
+          className="absolute -inset-x-[5%] h-[9px] rounded-full"
+          style={{
+            top: `${top}%`,
+            background: `linear-gradient(90deg, ${c(140)} 0%, ${c(50)} 20%, ${c(-10)} 38%, ${c(30)} 70%, ${c(150)} 100%)`,
+            boxShadow: "0 2px 0 rgba(0,0,0,.35), 0 -1px 0 rgba(255,255,255,.4)",
+          }}
+        />
+      ))}
+    </div>
   );
 }
 
@@ -47,17 +72,17 @@ export function BambooCurtain() {
       <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden px-5 motion-reduce:static motion-reduce:h-auto motion-reduce:py-24">
         <h2
           id="filmes-titulo"
-          className="max-w-5xl text-center font-display text-[11vw] leading-[0.95] md:text-[7.5vw]"
+          className="max-w-5xl text-center font-display text-[11vw] font-medium leading-[0.95] md:text-[7.5vw]"
         >
           filmes reais para marcas reais.
         </h2>
         <div aria-hidden className="pointer-events-none absolute inset-0 flex motion-reduce:hidden">
-          <div className="flex w-1/2" style={{ transform: "translateX(calc(var(--open, 0) * -102%))" }}>
+          <div className="flex w-1/2 gap-[5px] pr-[3px]" style={{ transform: "translateX(calc(var(--open, 0) * -104%))" }}>
             {Array.from({ length: half }, (_, i) => (
               <Stalk key={i} i={i} />
             ))}
           </div>
-          <div className="flex w-1/2" style={{ transform: "translateX(calc(var(--open, 0) * 102%))" }}>
+          <div className="flex w-1/2 gap-[5px] pl-[3px]" style={{ transform: "translateX(calc(var(--open, 0) * 104%))" }}>
             {Array.from({ length: half }, (_, i) => (
               <Stalk key={i} i={i + half} />
             ))}
