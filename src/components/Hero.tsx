@@ -97,8 +97,8 @@ export function Hero() {
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <Eyebrow>Produtora audiovisual · Recife</Eyebrow>
-              <h1 className="mt-4 max-w-xl font-display text-3xl font-medium lowercase leading-[1.02] md:text-5xl">
-                <span className="text-ink-muted">a emoção não acaba.</span> ela vira filme.
+              <h1 className="mt-4 max-w-3xl font-display text-3xl font-medium lowercase leading-[1.02] md:text-5xl">
+                a emoção não acaba. ela vira filme.
               </h1>
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">
