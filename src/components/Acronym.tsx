@@ -5,7 +5,7 @@ import { Eyebrow } from "./ui";
 
 // As seis letras formam "pandex" grande, lado a lado. Funciona como carrossel:
 // uma letra fica em destaque por vez e, embaixo, aparece o que ela significa.
-// Passa sozinho a cada poucos segundos; para quando a pessoa passa o mouse ou escolhe uma letra.
+// Passa sozinho a cada poucos segundos. Passar o mouse sobre uma letra mostra ela (no celular, tocar).
 // Com movimento reduzido, não passa sozinho.
 const LETTERS = [
   { l: "p", word: "presença", text: "A câmera entra sem atrapalhar. A marca aparece sem forçar." },
@@ -58,6 +58,8 @@ export function Acronym() {
               aria-selected={i === active}
               aria-controls="pandex-painel"
               aria-label={x.word}
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
               onClick={() => setActive(i)}
               className={`font-display text-[14vw] font-medium leading-[0.8] transition-colors duration-500 md:text-[11.5rem] ${
                 i === active ? "text-ink" : "text-ink/15 hover:text-ink/40"
