@@ -1,40 +1,105 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { Eyebrow } from "./ui";
 
-// As seis letras do nome, cada uma com o que ela promete. Seção branca, como a outra metade do panda.
-// Cada linha aparece conforme entra na tela (classe .reveal no globals.css).
+// As seis letras formam "pandex" grande, lado a lado. Funciona como carrossel:
+// uma letra fica em destaque por vez e, embaixo, aparece o que ela significa.
+// Passa sozinho a cada poucos segundos; para quando a pessoa passa o mouse ou escolhe uma letra.
+// Com movimento reduzido, não passa sozinho.
 const LETTERS = [
-  { l: "P", word: "Presença", text: "A câmera entra sem atrapalhar. A marca aparece sem forçar." },
-  { l: "A", word: "Autenticidade", text: "Gente de verdade, momento de verdade. Nada de cena montada." },
-  { l: "N", word: "Narrativa", text: "Todo filme tem começo, meio e fim, até o de 30 segundos." },
-  { l: "D", word: "Dinamismo", text: "Edição com ritmo, feita para prender quem está rolando o feed." },
-  { l: "E", word: "Experiência", text: "Quem assiste sente que estava lá." },
-  { l: "X", word: "Fator X", text: "Entrega em tempo real: o conteúdo chega enquanto o evento ainda acontece." },
+  { l: "p", word: "presença", text: "A câmera entra sem atrapalhar. A marca aparece sem forçar." },
+  { l: "a", word: "autenticidade", text: "Gente de verdade, momento de verdade. Nada de cena montada." },
+  { l: "n", word: "narrativa", text: "Todo filme tem começo, meio e fim, até o de 30 segundos." },
+  { l: "d", word: "dinamismo", text: "Edição com ritmo, feita para prender quem está rolando o feed." },
+  { l: "e", word: "experiência", text: "Quem assiste sente que estava lá." },
+  { l: "x", word: "fator x", text: "Entrega em tempo real: o conteúdo chega enquanto o evento ainda acontece." },
 ];
+const STEP_MS = 3500;
 
 export function Acronym() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reduce, setReduce] = useState(false);
+
+  useEffect(() => {
+    setReduce(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  useEffect(() => {
+    if (paused || reduce) return;
+    const t = setTimeout(() => setActive((a) => (a + 1) % LETTERS.length), STEP_MS);
+    return () => clearTimeout(t);
+  }, [active, paused, reduce]);
+
+  const current = LETTERS[active];
+
   return (
     <section aria-labelledby="pandex-titulo" className="theme-light bg-ground px-5 py-24 text-ink md:py-32">
-      <div className="mx-auto max-w-6xl">
+      <div
+        className="mx-auto max-w-6xl"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+      >
         <Eyebrow>O que tem em cada filme</Eyebrow>
         <h2 id="pandex-titulo" className="sr-only">
-          Pandex: Presença, Autenticidade, Narrativa, Dinamismo, Experiência e Fator X
+          Pandex: presença, autenticidade, narrativa, dinamismo, experiência e fator X
         </h2>
-        <ol className="mt-10 grid gap-x-10 md:grid-cols-2 lg:grid-cols-3">
-          {LETTERS.map((x) => (
-            <li
+
+        {/* a palavra, letra por letra */}
+        <div role="tablist" aria-label="Letras de Pandex" className="mt-10 flex justify-between">
+          {LETTERS.map((x, i) => (
+            <button
               key={x.l}
-              className="reveal flex items-start gap-5 border-t border-line py-7"
+              role="tab"
+              id={`pandex-tab-${i}`}
+              aria-selected={i === active}
+              aria-controls="pandex-painel"
+              aria-label={x.word}
+              onClick={() => setActive(i)}
+              className={`font-display text-[17vw] font-medium leading-[0.8] transition-colors duration-500 md:text-[11.5rem] ${
+                i === active ? "text-ink" : "text-ink/15 hover:text-ink/40"
+              }`}
             >
-              <span className="w-16 shrink-0 font-display text-7xl font-medium leading-[0.8] md:w-20 md:text-8xl" aria-hidden>
-                {x.l.toLowerCase()}
-              </span>
-              <div>
-                <h3 className="font-display text-2xl font-medium lowercase leading-none lg:text-[1.65rem]">{x.word}</h3>
-                <p className="mt-2 text-ink-muted">{x.text}</p>
-              </div>
-            </li>
+              {x.l}
+            </button>
           ))}
-        </ol>
+        </div>
+
+        {/* barra de progresso: um trecho por letra; o ativo enche enquanto a letra está em destaque */}
+        <div className="mt-6 grid grid-cols-6 gap-2" aria-hidden>
+          {LETTERS.map((x, i) => (
+            <span key={x.l} className="h-[2px] overflow-hidden bg-line">
+              <span
+                key={i === active ? `on-${active}` : "off"}
+                className={`block h-full bg-ink ${i < active ? "w-full" : "w-0"}`}
+                style={
+                  i === active
+                    ? reduce || paused
+                      ? { width: "100%" }
+                      : { animation: `pandex-fill ${STEP_MS}ms linear forwards` }
+                    : undefined
+                }
+              />
+            </span>
+          ))}
+        </div>
+
+        <div
+          id="pandex-painel"
+          role="tabpanel"
+          aria-labelledby={`pandex-tab-${active}`}
+          className="mt-10 grid min-h-[9rem] gap-3 md:grid-cols-12 md:gap-10"
+        >
+          <p key={`w-${active}`} className="pandex-in font-display text-4xl font-medium leading-none md:col-span-5 md:text-6xl">
+            {current.word}
+          </p>
+          <p key={`t-${active}`} className="pandex-in text-lg leading-relaxed text-ink-muted md:col-span-6 md:col-start-7 md:text-xl">
+            {current.text}
+          </p>
+        </div>
       </div>
     </section>
   );
