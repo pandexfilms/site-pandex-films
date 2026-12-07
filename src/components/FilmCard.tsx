@@ -9,7 +9,7 @@ export function FilmCard({ film, large = false }: { film: Film; large?: boolean 
 
   return (
     <article className="flex flex-col gap-5">
-      <div className="relative aspect-video w-full max-w-full overflow-hidden bg-brand-black grayscale transition-[filter] duration-700 hover:grayscale-0 focus-within:grayscale-0">
+      <div className="relative aspect-video w-full max-w-full overflow-hidden bg-brand-black transition-[filter] duration-700 mouse:grayscale mouse:hover:grayscale-0 mouse:focus-within:grayscale-0">
         <iframe
           src={`https://player.vimeo.com/video/${film.vimeoId}?title=0&byline=0&portrait=0&dnt=1`}
           className="absolute inset-0 h-full w-full"

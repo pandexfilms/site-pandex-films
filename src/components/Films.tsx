@@ -6,7 +6,9 @@ export function Films() {
   const [first, ...rest] = FILMS;
   return (
     <Section id="filmes" className="bg-ground">
-      <Eyebrow>Filmes · passe o mouse para dar cor</Eyebrow>
+      <Eyebrow>
+        Filmes<span className="hidden mouse:inline"> · passe o mouse para dar cor</span>
+      </Eyebrow>
       <div className="mt-10 grid gap-16">
         <FilmCard film={first} large />
         <div className="grid gap-12 md:grid-cols-2">

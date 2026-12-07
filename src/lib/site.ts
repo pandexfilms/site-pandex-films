@@ -63,10 +63,12 @@ export const FORMATS = [
   "Conteúdo para redes sociais",
 ];
 
+// O que se contrata (rodapé e campo "Tipo de projeto" do formulário).
+// Os formatos de entrega, mais detalhados, ficam em FORMATS, na faixa da home.
 export const SERVICES = [
-  "Filmes de evento",
-  "Vídeos institucionais",
-  "Campanhas publicitárias",
-  "Documentários corporativos",
+  "Cobertura de evento",
+  "Ativação de marca",
+  "Filme institucional ou de marca",
   "Conteúdo para redes sociais",
+  "Fotografia e imagens com drone",
 ];

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Aparelhos com mouse (computador). No celular e no tablet de toque, essas regras não valem. */
+@custom-variant mouse (@media (hover: hover) and (pointer: fine));
+
 /* Pandex: só preto e branco. Quem dá cor é o filme.
    Tokens com os mesmos nomes e valores do design system da Pandex (tema escuro).
    ink = texto, ground/surface = fundo. */
