@@ -29,7 +29,7 @@ export function Acronym() {
                 {x.l.toLowerCase()}
               </span>
               <div>
-                <h3 className="font-display text-2xl font-medium lowercase leading-none md:text-3xl">{x.word}</h3>
+                <h3 className="font-display text-2xl font-medium lowercase leading-none lg:text-[1.65rem]">{x.word}</h3>
                 <p className="mt-2 text-ink-muted">{x.text}</p>
               </div>
             </li>
