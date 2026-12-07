@@ -5,7 +5,7 @@ import { HERO_VIDEO_VIMEO_ID, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/site
 import { Eyebrow, PrimaryLink, SecondaryLink } from "./ui";
 
 // Topo: a página abre preta com o panda no centro. O vídeo aparece por dentro do rosto do panda
-// e, conforme a pessoa rola, o panda cresce até o vídeo tomar a tela. No fim entram texto, botões e logo.
+// e, conforme a pessoa rola, o panda cresce até o vídeo tomar a tela. No fim entram texto e botões.
 // A máscara fica numa camada preta por cima do vídeo (preto em tudo, menos no rosto do panda).
 const FOREHEAD_Y = 22; // altura da testa do panda no símbolo, em %: é para onde o zoom vai.
 
@@ -90,10 +90,10 @@ export function Hero() {
 
         <div
           ref={content}
-          className="absolute inset-0 flex flex-col justify-end px-5 pb-6 md:pb-8"
+          className="absolute inset-0 flex flex-col justify-end px-5 pb-10 md:pb-14"
           style={{ opacity: "var(--show, 0)", pointerEvents: "none" }}
         >
-          {/* texto e botões ficam embaixo, logo acima do nome: o meio da tela é do vídeo */}
+          {/* texto e botões ficam embaixo: o resto da tela é do vídeo */}
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <Eyebrow>Produtora audiovisual · Recife</Eyebrow>
@@ -108,14 +108,6 @@ export function Hero() {
               <SecondaryLink href="#filmes">Ver filmes</SecondaryLink>
             </div>
           </div>
-          {/* "pandex" com 13vw e "films" com 43% disso: juntos ocupam ~93% da largura */}
-          <p
-            className="mt-8 flex items-baseline justify-center gap-[1.2vw] border-t border-line pt-6 font-display leading-[0.85] text-ink select-none md:mt-10"
-            aria-hidden
-          >
-            <span className="text-[13vw]">pandex</span>
-            <span className="text-[5.6vw]">films</span>
-          </p>
         </div>
       </div>
     </section>

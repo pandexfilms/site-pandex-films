@@ -19,18 +19,18 @@ export function Acronym() {
         <h2 id="pandex-titulo" className="sr-only">
           Pandex: Presença, Autenticidade, Narrativa, Dinamismo, Experiência e Fator X
         </h2>
-        <ol className="mt-10 border-b border-line">
+        <ol className="mt-10 grid gap-x-10 md:grid-cols-2 lg:grid-cols-3">
           {LETTERS.map((x) => (
             <li
               key={x.l}
-              className="reveal grid grid-cols-[4.5rem_1fr] items-center gap-6 border-t border-line py-6 md:grid-cols-[11rem_1fr] md:gap-12 md:py-8"
+              className="reveal flex items-start gap-5 border-t border-line py-7"
             >
-              <span className="font-display text-7xl font-medium leading-none md:text-[10rem]" aria-hidden>
+              <span className="w-16 shrink-0 font-display text-7xl font-medium leading-[0.8] md:w-20 md:text-8xl" aria-hidden>
                 {x.l.toLowerCase()}
               </span>
               <div>
-                <h3 className="font-display text-3xl font-medium lowercase leading-none md:text-5xl">{x.word}</h3>
-                <p className="mt-3 max-w-xl text-ink-muted md:text-lg">{x.text}</p>
+                <h3 className="font-display text-2xl font-medium lowercase leading-none md:text-3xl">{x.word}</h3>
+                <p className="mt-2 text-ink-muted">{x.text}</p>
               </div>
             </li>
           ))}

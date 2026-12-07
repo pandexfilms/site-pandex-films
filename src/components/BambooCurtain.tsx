@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { FILMS } from "@/lib/site";
+
+// O vídeo que roda atrás da cortina: o recap da Imersão EVM, case de evento.
+const BEHIND = FILMS.find((f) => f.slug === "imersao-evm") ?? FILMS[0];
 
 // Cortina de bambu antes dos filmes: hastes que se abrem para os lados ao rolar,
 // revelando o título da seção. Com movimento reduzido, a cortina não aparece.
@@ -70,9 +74,19 @@ export function BambooCurtain() {
   return (
     <section ref={ref} aria-labelledby="filmes-titulo" className="relative h-[200vh] bg-ground motion-reduce:h-auto">
       <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden px-5 motion-reduce:static motion-reduce:h-auto motion-reduce:py-24">
+        <div className="absolute inset-0 overflow-hidden motion-reduce:hidden" aria-hidden>
+          <iframe
+            src={`https://player.vimeo.com/video/${BEHIND.vimeoId}?background=1&autoplay=1&loop=1&muted=1&quality=1080p`}
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2"
+            allow="autoplay; fullscreen"
+            title="Vídeo de fundo"
+            tabIndex={-1}
+          />
+          <div className="absolute inset-0 bg-scrim" />
+        </div>
         <h2
           id="filmes-titulo"
-          className="max-w-5xl text-center font-display text-[11vw] font-medium leading-[0.95] md:text-[7.5vw]"
+          className="relative max-w-5xl text-center font-display text-[11vw] font-medium leading-[0.95] md:text-[7.5vw]"
         >
           filmes reais para marcas reais.
         </h2>
