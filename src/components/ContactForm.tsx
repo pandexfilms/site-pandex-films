@@ -59,7 +59,7 @@ export function ContactForm() {
             </div>
             <div>
               <dt className="text-ink-muted">Base</dt>
-              <dd className="mt-1 text-base">{CONTACT.city} · atendemos também João Pessoa</dd>
+              <dd className="mt-1 text-base">{CONTACT.city} · atendemos todo o Brasil</dd>
             </div>
           </dl>
         </div>
