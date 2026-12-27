@@ -77,7 +77,15 @@ export const SERVICES = [
   "Fotografia e imagens com drone",
 ];
 
-// Logos da faixa de clientes. Arquivo em public/clientes, PNG branco com fundo transparente.
-// Entram nesta ordem: FYS, Praya, Natto, Magic Algodão, Mirai Intercâmbio.
-// Exemplo: { name: "FYS", logo: "/clientes/fys.png" }
-export const CLIENTS: { name: string; logo: string }[] = [];
+// Logos da faixa de clientes, na ordem em que aparecem. Arquivo em public/clientes: PNG branco com fundo transparente.
+// width e height são os do arquivo. "weight" ajusta o tamanho no olho: 1 é o padrão, menos para logo pesada, mais para logo com detalhe.
+// Falta entrar: Mirai Intercâmbio.
+export type Client = { name: string; logo: string; width: number; height: number; weight: number };
+export const CLIENTS: Client[] = [
+  { name: "FYS", logo: "/clientes/fys.png", width: 582, height: 459, weight: 0.8 },
+  { name: "Cerveja Praya", logo: "/clientes/praya.png", width: 515, height: 799, weight: 1.3 },
+  { name: "Natto", logo: "/clientes/natto.png", width: 866, height: 470, weight: 1.1 },
+  { name: "Magic Algodão", logo: "/clientes/magic-algodao.png", width: 809, height: 788, weight: 1.25 },
+  { name: "Mentos", logo: "/clientes/mentos.png", width: 900, height: 156, weight: 0.95 },
+  { name: "Casas Bahia", logo: "/clientes/casas-bahia.png", width: 880, height: 194, weight: 1 },
+];
