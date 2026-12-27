@@ -77,13 +77,13 @@ export const SERVICES = [
   "Fotografia e imagens com drone",
 ];
 
-// Logos da faixa de clientes, na ordem em que aparecem. Arquivo em public/clientes: PNG branco com fundo transparente.
+// Logos da faixa de clientes, na ordem em que aparecem. Arquivo em public/clientes: de preferência SVG; se não tiver, PNG branco com fundo transparente.
 // width e height são os do arquivo. "weight" ajusta o tamanho no olho: 1 é o padrão, menos para logo pesada, mais para logo com detalhe.
 // Falta entrar: Mirai Intercâmbio (sem arquivo) e Casas Bahia (trabalho via agência, depende do ok dela).
 export type Client = { name: string; logo: string; width: number; height: number; weight: number };
 export const CLIENTS: Client[] = [
-  { name: "FYS", logo: "/clientes/fys.png", width: 582, height: 459, weight: 0.8 },
-  { name: "Cerveja Praya", logo: "/clientes/praya.png", width: 515, height: 799, weight: 1.3 },
-  { name: "Natto", logo: "/clientes/natto.png", width: 866, height: 470, weight: 1.1 },
+  { name: "FYS", logo: "/clientes/fys.svg", width: 155, height: 122, weight: 0.8 },
+  { name: "Cerveja Praya", logo: "/clientes/praya.svg", width: 177, height: 274, weight: 1.3 },
+  { name: "Natto", logo: "/clientes/natto.svg", width: 251, height: 144, weight: 1 },
   { name: "Magic Algodão", logo: "/clientes/magic-algodao.png", width: 809, height: 788, weight: 1.25 },
 ];
