@@ -94,7 +94,7 @@
 
 @theme inline {
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-mugen), "Eurostile", system-ui, sans-serif;
+  --font-display: var(--font-michroma), "Eurostile", system-ui, sans-serif;
 }
 
 html {

@@ -4,11 +4,11 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Eyebrow, PrimaryLink, Section, SecondaryLink, VimeoBackground } from "@/components/ui";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { EVENTOS_HERO_VIDEO_VIMEO_ID, FILMS, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/site";
+import { EVENTOS_HERO_POSTER, EVENTOS_HERO_VIDEO_VIMEO_ID, FILMS, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/site";
 
 const title = "Filmes de Evento em Recife | Pandex Films";
 const description =
-  "Imersões, summits e encontros transformados em filmes que vendem a próxima edição. Recife e João Pessoa.";
+  "Imersões, summits e encontros transformados em filmes que vendem a próxima edição. Recife e todo o Brasil.";
 
 export const metadata: Metadata = {
   title,
@@ -47,9 +47,9 @@ export default function EventosPage() {
       <Header />
       <main>
         <section className="relative flex min-h-[85svh] items-end px-5 pb-20 pt-32 md:items-center md:pb-0">
-          <VimeoBackground vimeoId={EVENTOS_HERO_VIDEO_VIMEO_ID} />
+          <VimeoBackground vimeoId={EVENTOS_HERO_VIDEO_VIMEO_ID} poster={EVENTOS_HERO_POSTER} />
           <div className="relative mx-auto w-full max-w-6xl">
-            <Eyebrow>Filmes de evento · Recife e João Pessoa</Eyebrow>
+            <Eyebrow>Filmes de evento · Recife &amp; Brasil</Eyebrow>
             <h1 className="mt-6 max-w-5xl font-display font-medium lowercase text-[min(9.5vw,4.75rem)] leading-[1.04]">
               Seu evento não pode acabar quando as luzes apagam.
             </h1>

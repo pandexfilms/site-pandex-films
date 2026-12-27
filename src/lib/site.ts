@@ -22,7 +22,11 @@ export const WHATSAPP_MESSAGES = {
 
 // Fundo do topo da home: FYS. A /eventos usa o recap do EVM, que é o case de evento.
 export const HERO_VIDEO_VIMEO_ID = "1248370560";
+export const HERO_POSTER =
+  "https://i.vimeocdn.com/video/2228413179-22ab943bf748cacfcb46c1e34313b5ac878b48cf0eaf102362ba4f7131238b91-d_1280?region=us";
 export const EVENTOS_HERO_VIDEO_VIMEO_ID = "1244425709";
+export const EVENTOS_HERO_POSTER =
+  "https://i.vimeocdn.com/video/2223189673-e8dcdd5db84c2c8cd2ed7ac8268fcf063bdf045852565eb76c6ab618e06e71bc-d_1280?region=us";
 
 export type Film = {
   slug: string;
@@ -72,3 +76,8 @@ export const SERVICES = [
   "Conteúdo para redes sociais",
   "Fotografia e imagens com drone",
 ];
+
+// Logos da faixa de clientes. Arquivo em public/clientes, PNG branco com fundo transparente.
+// Entram nesta ordem: FYS, Praya, Natto, Magic Algodão, Mirai Intercâmbio.
+// Exemplo: { name: "FYS", logo: "/clientes/fys.png" }
+export const CLIENTS: { name: string; logo: string }[] = [];

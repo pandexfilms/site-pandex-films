@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { BackgroundVideo } from "./BackgroundVideo";
 
 // Peças pequenas reaproveitadas nas duas páginas.
 
@@ -43,16 +44,10 @@ export function Section({ id, className = "", children }: { id?: string; classNa
   );
 }
 
-export function VimeoBackground({ vimeoId }: { vimeoId: string }) {
+export function VimeoBackground({ vimeoId, poster }: { vimeoId: string; poster: string }) {
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden>
-      <iframe
-        src={`https://player.vimeo.com/video/${vimeoId}?background=1&autoplay=1&loop=1&muted=1&quality=1080p`}
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2"
-        allow="autoplay; fullscreen"
-        title="Vídeo de fundo"
-        tabIndex={-1}
-      />
+      <BackgroundVideo vimeoId={vimeoId} poster={poster} />
       {/* Véu do design system (scrim 55%) e fade para o fundo no pé, pra emendar com a próxima seção. */}
       <div className="absolute inset-0 bg-scrim" />
       <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-ground" />
